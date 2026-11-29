@@ -11,9 +11,9 @@ geometry and the Fisher metric; it does **not** redo Lie theory.
 
 Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
-Notebooks 01–03 are extracted.
-`quantum_information_and_information_theory.ipynb` is still present
-and still holds copies of Parts I–IV. It is not a redirect.
+Notebooks 01–03 are the series.
+`quantum_information_and_information_theory.ipynb` is a redirect
+to `00_series_guide.ipynb`. It is not the lab.
 
 
 ## Rebuild
@@ -21,21 +21,22 @@ and still holds copies of Parts I–IV. It is not a redirect.
 The Python generators are the source of truth; each series `.ipynb`
 is rebuilt from its generator. `_nbutil.py` holds the roster and the
 prev/Contents/next line notebooks 01–03 use (the hub itself has
-no navigation bar). `build_notebook.py` still writes the current mega
-notebook until a later PR retires it.
+no navigation bar). `build_notebook.py` is deprecated: it only
+writes the redirect at the old filename.
 
 - `build_00_series_guide.py`
 - `build_01_classical_information.py`
 - `build_02_quantum_information.py`
 - `build_03_coding_and_pqc_offramp.py`
 - `_nbutil.py`
-- `build_notebook.py` (current mega until a later PR)
+- `build_notebook.py` (deprecated redirect writer)
 
 
 # Series
 
-Notebooks 01–03 are extracted. The mega notebook below is still
-present: not a redirect, not a stub, and still a copy of Parts I–IV.
+Notebooks 01–03 are the series. The older filename below is a
+redirect to `00_series_guide.ipynb`. It is not the lab.
+`build_notebook.py` writes only that redirect.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
@@ -50,7 +51,7 @@ Reading paths, as linked trails in the hub:
 2. **Quantum.** 00 → 02
 3. **Coding and PQC.** 00 → 03
 
-Current mega notebook (until a later PR retires it):
+Older filename (redirect to `00_series_guide.ipynb`):
 
 - `quantum_information_and_information_theory.ipynb`
 
