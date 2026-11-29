@@ -8,8 +8,8 @@ Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
 `build_00_series_guide.py` is the source of truth for the hub;
 rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line. Notebooks 01, 02, 03, 04, and 05
-use that line.
+and the prev/Contents/next line. Notebooks 01, 02, 03, 04, 05,
+and 06 use that line.
 `build_01_algorithm_and_encoding.py` is the source of truth for
 `01_algorithm_and_encoding.ipynb`; rebuild it by running that
 generator. `build_02_pauli_decomposition_and_trotter.py` is the source of
@@ -22,14 +22,19 @@ truth for `04_hadamard_test_and_signed_trajectory.ipynb`; rebuild
 it by running that generator.
 `build_05_arbitrary_n_paulikit_trotterkit.py` is the source of
 truth for `05_arbitrary_n_paulikit_trotterkit.ipynb`; rebuild
-it by running that generator. The hub itself has no navigation bar.
+it by running that generator.
+`build_06_bridge_manifolds_and_product_formulas.py` is the source
+of truth for `06_bridge_manifolds_and_product_formulas.ipynb`;
+rebuild it by running that generator. The hub itself has no
+navigation bar.
 
 
 # Series
 
-Notebooks 01, 02, 03, 04, and 05 are extracted. Notebook 06
-is not in this folder yet. The hub already links its
-filename. The two long notebooks below are still the original
+Notebooks 01, 02, 03, 04, 05, and 06 are extracted. Notebook
+06 points at the manifolds series and at the product-formula
+sections already written in this series; it does not restate
+them. The two long notebooks below are still the original
 files: present, not redirects, and not stubs. Notebook 05 is
 the series copy of the arbitrary-$N$ lab. That legacy file is
 unchanged.
@@ -42,7 +47,7 @@ unchanged.
 | 03 | `03_n2_classiq_pipeline.ipynb` | Extracted. $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
 | 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | Extracted. $N=2$ sections 6.7–7 and the section 8 summary: Hadamard test and signed trajectory (Classiq) |
 | 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Extracted. Arbitrary $N$ with paulikit and trotterkit (no Classiq): checked Pauli decomposition, coefficient-only Trotter bound, evolution, readout, Hadamard test |
-| 06 | `06_bridge_manifolds_and_product_formulas.ipynb` | Bridge to the manifolds series and product formulas |
+| 06 | `06_bridge_manifolds_and_product_formulas.ipynb` | Extracted. Thin bridge to the manifolds series (exponential map, Lie–Trotter, notebook 07) and to the product-formula sections already in notebooks 02, 03, and 05 |
 
 Reading paths, as linked trails in the hub:
 
