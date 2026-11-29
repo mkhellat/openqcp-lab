@@ -8,25 +8,27 @@ Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
 `build_00_series_guide.py` is the source of truth for the hub;
 rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line. Notebook 01 uses that line.
+and the prev/Contents/next line. Notebooks 01 and 02 use that line.
 `build_01_algorithm_and_encoding.py` is the source of truth for
 `01_algorithm_and_encoding.ipynb`; rebuild it by running that
-generator. The hub itself has no navigation bar.
+generator. `build_02_pauli_decomposition_and_trotter.py` is the source of
+truth for `02_pauli_decomposition_and_trotter.ipynb`; rebuild it
+by running that generator. The hub itself has no navigation bar.
 
 
 # Series
 
-Notebook 01 is extracted. Notebooks 02–06 are not in this folder
-yet. The hub already links their filenames. Until those extracts
-land, the two long notebooks below remain the labs for the arcs
-that have not moved. They are transitional: still present, not
-redirects, and not stubs.
+Notebooks 01 and 02 are extracted. Notebooks 03–06 are not in
+this folder yet. The hub already links their filenames. Until
+those extracts land, the two long notebooks below remain the labs
+for the arcs that have not moved. They are transitional: still
+present, not redirects, and not stubs.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
 | 00 | `00_series_guide.ipynb` | Contents, prerequisites, reading paths |
 | 01 | `01_algorithm_and_encoding.ipynb` | Extracted. $N=2$ sections 1–3: algorithm and amplitude encoding |
-| 02 | `02_pauli_decomposition_and_trotter.ipynb` | $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
+| 02 | `02_pauli_decomposition_and_trotter.ipynb` | Extracted. $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
 | 03 | `03_n2_classiq_pipeline.ipynb` | $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
 | 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | $N=2$ sections 6.7–7: Hadamard test and signed trajectory (Classiq) |
 | 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Arbitrary $N$ with paulikit and trotterkit (no Classiq) |
