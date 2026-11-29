@@ -8,7 +8,8 @@ Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
 `build_00_series_guide.py` is the source of truth for the hub;
 rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line. Notebooks 01, 02, and 03 use that line.
+and the prev/Contents/next line. Notebooks 01, 02, 03, and 04
+use that line.
 `build_01_algorithm_and_encoding.py` is the source of truth for
 `01_algorithm_and_encoding.ipynb`; rebuild it by running that
 generator. `build_02_pauli_decomposition_and_trotter.py` is the source of
@@ -16,16 +17,18 @@ truth for `02_pauli_decomposition_and_trotter.ipynb`; rebuild it
 by running that generator.
 `build_03_n2_classiq_pipeline.py` is the source of truth for
 `03_n2_classiq_pipeline.ipynb`; rebuild it by running that
-generator. The hub itself has no navigation bar.
+generator. `build_04_hadamard_test_and_signed_trajectory.py` is the source of
+truth for `04_hadamard_test_and_signed_trajectory.ipynb`; rebuild
+it by running that generator. The hub itself has no navigation bar.
 
 
 # Series
 
-Notebooks 01, 02, and 03 are extracted. Notebooks 04–06 are not in
-this folder yet. The hub already links their filenames. Until
-those extracts land, the two long notebooks below remain the labs
-for the arcs that have not moved. They are transitional: still
-present, not redirects, and not stubs.
+Notebooks 01, 02, 03, and 04 are extracted. Notebooks 05 and 06
+are not in this folder yet. The hub already links their
+filenames. Until those extracts land, the two long notebooks
+below remain the labs for the arcs that have not moved. They
+are transitional: still present, not redirects, and not stubs.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
@@ -33,7 +36,7 @@ present, not redirects, and not stubs.
 | 01 | `01_algorithm_and_encoding.ipynb` | Extracted. $N=2$ sections 1–3: algorithm and amplitude encoding |
 | 02 | `02_pauli_decomposition_and_trotter.ipynb` | Extracted. $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
 | 03 | `03_n2_classiq_pipeline.ipynb` | Extracted. $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
-| 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | $N=2$ sections 6.7–7: Hadamard test and signed trajectory (Classiq) |
+| 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | Extracted. $N=2$ sections 6.7–7 and the section 8 summary: Hadamard test and signed trajectory (Classiq) |
 | 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Arbitrary $N$ with paulikit and trotterkit (no Classiq) |
 | 06 | `06_bridge_manifolds_and_product_formulas.ipynb` | Bridge to the manifolds series and product formulas |
 
