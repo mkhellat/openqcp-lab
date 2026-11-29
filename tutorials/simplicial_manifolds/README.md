@@ -18,6 +18,8 @@ and asks when the complex is a manifold.
 Generators (`build_*.py`) are the source of truth; each `.ipynb` is
 rebuilt from its generator. This directory ships the shared `lib/`
 first. Notebooks 00–06 land with the later parts of the series.
+`00_series_guide.ipynb` is a clickable Contents hub; notebooks 01–06
+open and close with a prev / Contents / next bar.
 
 | ID | Notebook | Arc |
 |----|----------|-----|

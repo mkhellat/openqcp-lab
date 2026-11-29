@@ -31,13 +31,14 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from _nbutil import code, md
+from _nbutil import code, md, nav_md
 
 OUT = Path(__file__).with_name("02_combinatorial_manifolds.ipynb")
 
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(nav_md(OUT.name))
 
     cells.append(md(r"""
 # Combinatorial manifolds
@@ -637,6 +638,7 @@ Those structures are the wrong tool for the $k=1$ degree walk above;
 adjacency lists remain the fit for that job.
 """))
 
+    cells.append(nav_md(OUT.name))
     return cells
 
 

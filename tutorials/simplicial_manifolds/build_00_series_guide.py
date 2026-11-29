@@ -22,7 +22,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from _nbutil import code, md
+from _nbutil import SIMPLICIAL_ROSTER, contents_links, md
 
 OUT = Path(__file__).with_name("00_series_guide.ipynb")
 
@@ -75,18 +75,42 @@ It does not build a complex, and it does not launch a figure.
    the 1-skeleton, and notebook 03 as the place that names half-edges.
 """))
 
-    cells.append(md(r"""
-## Notebooks
+    titles = dict(SIMPLICIAL_ROSTER)
 
-| ID | Notebook | What it owns |
-|----|----------|----------------|
-| 00 | `00_series_guide.ipynb` | This map |
-| 01 | `01_simplicial_complexes.ipynb` | Facets, faces, stars, pure complexes. Stops before the manifold criterion |
-| 02 | `02_combinatorial_manifolds.ipynb` | Link condition, including closed 1-manifolds ($k=1$) |
-| 03 | `03_surfaces_and_euler.ipynb` | $k=2$, $V-E+F$, a short QFT appetizer |
-| 04 | `04_three_manifolds_recognition.ipynb` | $k=3$: local links $\cong S^2$ versus recognition |
-| 05 | `05_dimension_four_and_higher.ipynb` | $k=4,5$: undecidability landscape |
-| 06 | `06_applications.ipynb` | SciComp, QFT renormalizability, cryptology-adjacent hardness |
+    def items(*names: str) -> list[tuple[str, str]]:
+        return [(name, titles[name]) for name in names]
+
+    def trail(*names: str) -> str:
+        return " → ".join(f"[{titles[name]}]({name})" for name in names)
+
+    cells.append(md(
+        contents_links(sections=[
+            ("Geometry", items(
+                "01_simplicial_complexes.ipynb",
+                "02_combinatorial_manifolds.ipynb",
+                "03_surfaces_and_euler.ipynb",
+            )),
+            ("Computation", items(
+                "01_simplicial_complexes.ipynb",
+                "02_combinatorial_manifolds.ipynb",
+                "04_three_manifolds_recognition.ipynb",
+                "05_dimension_four_and_higher.ipynb",
+            )),
+            ("Applications", items(
+                "01_simplicial_complexes.ipynb",
+                "02_combinatorial_manifolds.ipynb",
+                "06_applications.ipynb",
+            )),
+        ])
+        + "\n\n"
+        + r"""### What each notebook owns
+
+- [Simplicial complexes](01_simplicial_complexes.ipynb) — facets, faces, stars, pure complexes. Stops before the manifold criterion.
+- [Combinatorial manifolds](02_combinatorial_manifolds.ipynb) — link condition, including closed 1-manifolds ($k=1$).
+- [Surfaces and Euler characteristic](03_surfaces_and_euler.ipynb) — $k=2$, $V-E+F$, a short QFT appetizer.
+- [Three-manifolds and recognition](04_three_manifolds_recognition.ipynb) — $k=3$: local links $\cong S^2$ versus recognition.
+- [Dimension four and higher](05_dimension_four_and_higher.ipynb) — $k=4,5$: undecidability landscape.
+- [Applications](06_applications.ipynb) — SciComp, QFT renormalizability, cryptology-adjacent hardness.
 
 Notebook 06 is unsplit at v1 (three banners in one file). Generators
 (`build_*.py`) are the source of truth; rebuild a notebook by running
@@ -94,32 +118,49 @@ its generator. Interactive figures, when a later notebook has them,
 live in a sibling `*_demo.py` and are launched from a hidden cell.
 Software and the `lib/` layout are in `README.md` in this folder.
 This guide has no demo.
-"""))
+"""
+    ))
 
-    cells.append(md(r"""
-## Reading paths
-
-1. **Geometry.** 00 → 01 → 02 → 03
-2. **Computation.** 00 → 01 → 02 → 04 → 05
-3. **Applications.** 00 → 01 → 02 → 06
-   - QFT vignette: read 03 first
-   - Crypto vignette: read 04–05 first
-
-Geometry stops at surfaces. Computation uses the same link language
+    cells.append(md(
+        "## Reading paths\n\n"
+        "1. **Geometry.** "
+        + trail(
+            "00_series_guide.ipynb",
+            "01_simplicial_complexes.ipynb",
+            "02_combinatorial_manifolds.ipynb",
+            "03_surfaces_and_euler.ipynb",
+        )
+        + "\n2. **Computation.** "
+        + trail(
+            "00_series_guide.ipynb",
+            "01_simplicial_complexes.ipynb",
+            "02_combinatorial_manifolds.ipynb",
+            "04_three_manifolds_recognition.ipynb",
+            "05_dimension_four_and_higher.ipynb",
+        )
+        + "\n3. **Applications.** "
+        + trail(
+            "00_series_guide.ipynb",
+            "01_simplicial_complexes.ipynb",
+            "02_combinatorial_manifolds.ipynb",
+            "06_applications.ipynb",
+        )
+        + "\n"
+        + "   - QFT vignette: read "
+        + "[Surfaces and Euler characteristic](03_surfaces_and_euler.ipynb)"
+        + " first\n"
+        + "   - Crypto vignette: read "
+        + "[Three-manifolds and recognition](04_three_manifolds_recognition.ipynb)"
+        + " – "
+        + "[Dimension four and higher](05_dimension_four_and_higher.ipynb)"
+        + " first\n\n"
+        + r"""Geometry stops at surfaces. Computation uses the same link language
 for recognition in dimensions $3$, $4$, and higher. Applications defers
 03 and 04–05 until the vignette needs them: the QFT vignette in 06
 builds on the two-dimensional appetizer in 03, and the cryptology
 vignette builds on the complexity table as stated in 04 and 05.
-"""))
-
-    cells.append(code(r"""
-# Route card only. This notebook does not build a complex.
-print("Geometry:     00 -> 01 -> 02 -> 03")
-print("Computation:  00 -> 01 -> 02 -> 04 -> 05")
-print("Applications: 00 -> 01 -> 02 -> 06")
-print("QFT vignette: read 03 first")
-print("Crypto vignette: read 04-05 first")
-"""))
+"""
+    ))
 
     cells.append(md(r"""
 ## Complexity cheat-sheet

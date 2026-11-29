@@ -29,13 +29,14 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from _nbutil import code, md
+from _nbutil import code, md, nav_md
 
 OUT = Path(__file__).with_name("03_surfaces_and_euler.ipynb")
 
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(nav_md(OUT.name))
 
     cells.append(md(r"""
 # Surfaces and the Euler characteristic
@@ -714,6 +715,7 @@ is spelled out. Notebook 04 leaves surfaces: vertex links become
 $2$-spheres, and $\chi$ no longer classifies the manifold.
 """))
 
+    cells.append(nav_md(OUT.name))
     return cells
 
 
