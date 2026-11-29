@@ -25,9 +25,16 @@ the section title stays a plain heading cell.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import nbformat as nbf
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+from _nbutil import nav_bar
 
 OUT = Path(__file__).with_name("02_charts_atlases_tangent.ipynb")
 
@@ -311,11 +318,13 @@ circle does not depend on which chart we use.
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(md(nav_bar(current=OUT.name)))
     cells.append(md(LOCATOR))
     cells.append(code(SETUP))
     cells.append(md(SECTION_2))
     cells.append(code(CIRCLE))
     cells.append(md(TAKEAWAY))
+    cells.append(md(nav_bar(current=OUT.name)))
     return cells
 
 

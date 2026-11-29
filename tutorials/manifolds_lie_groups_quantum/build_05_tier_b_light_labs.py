@@ -26,9 +26,16 @@ headings only, so those titles stay plain heading cells.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import nbformat as nbf
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+from _nbutil import nav_bar
 
 OUT = Path(__file__).with_name("05_tier_b_light_labs.ipynb")
 
@@ -387,6 +394,7 @@ curvature → solid angle / monopole.
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(md(nav_bar(current=OUT.name)))
     cells.append(md(LOCATOR))
     cells.append(code(SETUP))
     cells.append(md(PART_IIB))
@@ -395,6 +403,7 @@ def build_cells() -> list[nbf.NotebookNode]:
     cells.append(md(B2))
     cells.append(code(B2_CODE))
     cells.append(md(B2_TAKE))
+    cells.append(md(nav_bar(current=OUT.name)))
     return cells
 
 
