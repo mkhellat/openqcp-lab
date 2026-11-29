@@ -26,9 +26,16 @@ so the section titles stay plain heading cells.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import nbformat as nbf
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+from _nbutil import nav_bar
 
 OUT = Path(__file__).with_name("03_lie_groups_exponential_map.ipynb")
 
@@ -387,6 +394,7 @@ generally, invertible.
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(md(nav_bar(current=OUT.name)))
     cells.append(md(LOCATOR))
     cells.append(code(SETUP))
     cells.append(md(SECTION_3))
@@ -394,6 +402,7 @@ def build_cells() -> list[nbf.NotebookNode]:
     cells.append(md(SECTION_5))
     cells.append(code(SERIES))
     cells.append(md(TAKEAWAY))
+    cells.append(md(nav_bar(current=OUT.name)))
     return cells
 
 

@@ -13,7 +13,7 @@ the bridge to product formulas and Hamiltonian simulation in
 (module 05), is `07_bridge_product_formulas.ipynb`; it does **not**
 replace that pipeline.
 
-Start at `00_series_guide.ipynb`.
+Start at `00_series_guide.ipynb`, the clickable Contents hub; notebooks 01–07 have prev/Contents/next bars.
 
 
 # Notebooks

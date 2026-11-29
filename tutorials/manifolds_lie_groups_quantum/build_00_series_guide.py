@@ -27,9 +27,19 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from _nbutil import code, md
+from _nbutil import MANIFOLDS_ROSTER, md
 
 OUT = Path(__file__).with_name("00_series_guide.ipynb")
+
+_TITLE = dict(MANIFOLDS_ROSTER)
+
+
+def _link(filename: str) -> str:
+    return f"[{_TITLE[filename]}]({filename})"
+
+
+def _trail(*filenames: str) -> str:
+    return " → ".join(_link(filename) for filename in filenames)
 
 
 def build_cells() -> list[nbf.NotebookNode]:
@@ -137,19 +147,20 @@ redirects here.
    (twistor incidence in II‑C §C3; PQC/crypto off‑ramp in §C4).
 """))
 
-    cells.append(md(r"""
-## Notebooks
+    cells.append(md(f"""
+## Contents
 
-| ID | Notebook | What it owns |
-|----|----------|----------------|
-| 00 | `00_series_guide.ipynb` | This map, closing summary, bookshelf |
-| 01 | `01_extrinsic_sphere_and_dg_toolset.ipynb` | (M1)–(M3), (P1)–(P3), cylinder demo |
-| 02 | `02_charts_atlases_tangent.ipynb` | Part I §2: atlas, charts, transitions |
-| 03 | `03_lie_groups_exponential_map.ipynb` | Lie groups, Lie algebra, exponential map |
-| 04 | `04_tier_a_applications.ipynb` | Part II‑A full labs |
-| 05 | `05_tier_b_light_labs.ipynb` | Part II‑B light labs |
-| 06 | `06_tier_c_offramps.ipynb` | Part II‑C thin map to the graduate notebooks |
-| 07 | `07_bridge_product_formulas.ipynb` | Part III bridge to product formulas / module 05 |
+### Geometry core
+
+{_link("01_extrinsic_sphere_and_dg_toolset.ipynb")} | {_link("02_charts_atlases_tangent.ipynb")} | {_link("03_lie_groups_exponential_map.ipynb")}
+
+### Applications
+
+{_link("04_tier_a_applications.ipynb")} | {_link("05_tier_b_light_labs.ipynb")}
+
+### Off-ramps / Bridge
+
+{_link("06_tier_c_offramps.ipynb")} | {_link("07_bridge_product_formulas.ipynb")}
 
 Notebooks 00–07 are the series. Generators
 (`build_00_series_guide.py` through
@@ -168,13 +179,13 @@ beside the section that uses them. Anchors are also listed in
 `README.md`.
 """))
 
-    cells.append(md(r"""
+    cells.append(md(f"""
 ## Reading paths
 
-1. **Geometry core.** 00 → 01 → 02 → 03
-2. **Applications.** 00 → 04 → 05
-3. **Off-ramps.** 00 → 06
-4. **Bridge.** 00 → 07
+1. **Geometry core.** {_trail("00_series_guide.ipynb", "01_extrinsic_sphere_and_dg_toolset.ipynb", "02_charts_atlases_tangent.ipynb", "03_lie_groups_exponential_map.ipynb")}
+2. **Applications.** {_trail("00_series_guide.ipynb", "04_tier_a_applications.ipynb", "05_tier_b_light_labs.ipynb")}
+3. **Off-ramps.** {_trail("00_series_guide.ipynb", "06_tier_c_offramps.ipynb")}
+4. **Bridge.** {_trail("00_series_guide.ipynb", "07_bridge_product_formulas.ipynb")}
 
 Geometry core is Part I: the extrinsic sphere and the
 differential-geometry toolset (01), charts, atlases, and tangent
@@ -184,14 +195,6 @@ light labs (05). Off-ramps are the Tier‑C geometry-depth map (06).
 The bridge (07) is Part III: product formulas and the
 coupled-oscillator Hamiltonian-simulation notebooks (module 05); it
 does not replace them.
-"""))
-
-    cells.append(code(r"""
-# Route card only. This notebook does not build a chart.
-print("Geometry core: 00 -> 01 -> 02 -> 03")
-print("Applications:  00 -> 04 -> 05")
-print("Off-ramps:     00 -> 06")
-print("Bridge:        00 -> 07")
 """))
 
     cells.append(md(r"""
@@ -287,18 +290,18 @@ does not replace that pipeline.
     / `oqs-provider` repositories.
 """))
 
-    cells.append(md(r"""
+    cells.append(md(f"""
 ## Where to go next
 
 **Takeaway.** This file is the map. Notebooks 01–07 hold the labs.
 `smooth_manifolds_lie_groups_and_the_exponential_map.ipynb` redirects
 here.
 
-- Geometry core reads 00 → 01 → 02 → 03.
-- Applications reads 00 → 04 → 05 (Tier A, then Tier B).
-- Off-ramps reads 00 → 06 (Tier C), then twistor theory, special
+- Geometry core reads {_trail("00_series_guide.ipynb", "01_extrinsic_sphere_and_dg_toolset.ipynb", "02_charts_atlases_tangent.ipynb", "03_lie_groups_exponential_map.ipynb")}.
+- Applications reads {_trail("00_series_guide.ipynb", "04_tier_a_applications.ipynb", "05_tier_b_light_labs.ipynb")} (Tier A, then Tier B).
+- Off-ramps reads {_trail("00_series_guide.ipynb", "06_tier_c_offramps.ipynb")} (Tier C), then twistor theory, special
   holonomy, simplicial manifolds, or post-quantum cryptography.
-- Bridge reads 00 → 07, then the coupled-oscillator notebooks
+- Bridge reads {_trail("00_series_guide.ipynb", "07_bridge_product_formulas.ipynb")}, then the coupled-oscillator notebooks
   (module 05). That pipeline stays there.
 """))
 
