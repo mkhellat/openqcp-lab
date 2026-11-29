@@ -18,15 +18,21 @@ Before reproducing results, ensure you have:
 
 ### Coupled Harmonic Oscillators
 
-**Notebook:** `tutorials/coupled_harmonic_oscillators/N_coupled_harmonic_oscillators_1_D_N_2.ipynb`
+**Notebook:** `tutorials/coupled_harmonic_oscillators/04_hadamard_test_and_signed_trajectory.ipynb`
+
+The older filename
+`N_coupled_harmonic_oscillators_1_D_N_2.ipynb` redirects to
+`00_series_guide.ipynb`. The signed trajectory, the magnitude-only
+plot, and the analytical comparison are notebook 04 (sections 7.2,
+7.3, and 7.4–7.5).
 
 **Generated Figures:**
-- `figures/hs_n_2.png` - Hamiltonian simulation results (generated in Cell 49)
-- `figures/ar_n_2.png` - Analytical solution comparison (generated in Cell 59)
+- `figures/hs_n_2.png` - Hamiltonian simulation results (notebook 04, section 7.3)
+- `figures/ar_n_2.png` - Analytical solution comparison (notebook 04, sections 7.4–7.5)
 
 **To Reproduce:**
 1. Navigate to the `tutorials/coupled_harmonic_oscillators/` directory
-2. Run the notebook `N_coupled_harmonic_oscillators_1_D_N_2.ipynb`
+2. Run `04_hadamard_test_and_signed_trajectory.ipynb`
 3. The plots will be displayed using `plt.show()`
 4. To save figures, add `plt.savefig('figures/filename.png')` before
    `plt.show()` in the respective cells
@@ -39,10 +45,11 @@ results, which may differ slightly due to quantum measurement statistics.
 over different time spans, so execution time depends on the number of shots
 and time points. Expect several minutes for full execution.
 
-**Companion notebook:** `N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb`
-takes the same pipeline to any $N\ge2$ (set in its parameter cell;
-default $N=30$) with `paulikit` and the repository's
-own `trotterkit` statevector simulator, with no Classiq: Pauli
+**Companion notebook:** `05_arbitrary_n_paulikit_trotterkit.ipynb`
+takes the same pipeline to any $N\ge2$ (default $N=30$ in its
+parameter cell). `N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb`
+redirects to the series guide. The lab uses `paulikit` and the
+repository's `trotterkit` statevector simulator, with no Classiq: Pauli
 decomposition, Trotter bound, evolution, trajectory readout (§7) and
 its own Hadamard test (§8). `trotterkit` is built into the environment
 by `./bootstrap` or `make install`; after pulling changes under
