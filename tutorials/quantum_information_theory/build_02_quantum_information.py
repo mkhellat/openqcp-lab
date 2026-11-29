@@ -43,7 +43,7 @@ density operators, von Neumann entropy, quantum relative entropy,
 fidelity and trace distance, Kraus CPTP channels, and the Holevo
 sketch. The wording of those cells is that notebook's text.
 Classical information is notebook 01. Coding and the PQC off-ramp
-are notebook 03 (still Parts III–IV of the mega file). The map is
+are notebook 03. The map is
 [`00_series_guide.ipynb`](00_series_guide.ipynb).
 
 `build_02_quantum_information.py` is the source of truth;

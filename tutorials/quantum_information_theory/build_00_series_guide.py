@@ -9,9 +9,9 @@ Run from the repository root or from this directory:
     python tutorials/quantum_information_theory/build_00_series_guide.py
 
 The generated notebook is ``00_series_guide.ipynb`` beside this file.
-It is the Contents hub only. Notebooks 01 and 02 are extracted.
-Notebook 03 is not extracted here. The mega notebook remains the
-working lab for Parts III–IV until that file lands.
+It is the Contents hub only. Notebooks 01–03 are extracted.
+The mega notebook remains in the tree as a transitional copy of
+Parts I–IV until a later PR retires it.
 This builder does not add a code cell and does not print a
 reading-path card.
 """
@@ -64,14 +64,11 @@ coded checks, and ends with a map toward code-based post-quantum
 cryptography (HQC named as a destination). It does not replace a
 dedicated PQC / Open Quantum Safe notebook.
 
-The single file
+Notebooks 01–03 are extracted. This series is the map of that
+split. The single file
 [`quantum_information_and_information_theory.ipynb`](quantum_information_and_information_theory.ipynb)
-is still the lab for Parts III–IV, and still holds copies of
-Parts I–II. This series is the map it is being split into.
-Notebooks 01 and 02 are in the tree. Notebook 03 is not; the
-Contents link below is the filename that extract will use.
-Until 03 exists, open the mega notebook named in the next
-section for Parts III–IV.
+is still present and still holds copies of Parts I–IV. It is
+not a redirect and is not retired in this step.
 
 This notebook is only the map: prerequisites, learning objectives,
 Contents, and reading paths. It does not compute an entropy, and it
@@ -90,9 +87,9 @@ navigation line notebooks 01–03 use.
     cells.append(md(r"""
 ## Current mega notebook (transitional)
 
-This file is still present and is still the lab for Parts III–IV.
-It is not a redirect. Notebooks 01 and 02 are extracts of Parts
-I–II; the mega still holds copies of those parts.
+This file is still present. It is not a redirect. Notebooks 01–03
+are extracts of Parts I–IV; the mega still holds copies of those
+parts.
 
 - [`quantum_information_and_information_theory.ipynb`](quantum_information_and_information_theory.ipynb)
   holds Part I (Shannon entropy, mutual information, KL, the binary
@@ -133,22 +130,21 @@ primary references.
    completeness relation numerically (notebook 02; also §§II.5–II.6).
 6. Explain why coding / decoding hardness feeds code-based PQC, and
    where the dedicated cryptology notebook continues (HQC named)
-   (notebook 03; today, Parts III–IV).
+   (notebook 03; also Parts III–IV of the mega notebook).
 """))
 
     cells.append(md(f"""
 ## Contents
 
-Notebooks 01 and 02 are in this folder. Notebook 03 is not; that
-link will fail until its extract lands. The mega notebook above is
-still the text for Parts III–IV, and still holds copies of I–II.
+Notebooks 01–03 are in this folder. The mega notebook above still
+holds copies of Parts I–IV.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
 | 00 | {_link("00_series_guide.ipynb")} | Contents, prerequisites, reading paths |
 | 01 | {_link("01_classical_information.ipynb")} | Extracted. Part I: Shannon, mutual information, KL, BSC, Hamming |
 | 02 | {_link("02_quantum_information.ipynb")} | Extracted. Part II: von Neumann, relative entropy, fidelity / trace distance, Kraus, Holevo |
-| 03 | {_link("03_coding_and_pqc_offramp.ipynb")} | Forthcoming. Parts III–IV: coding / HQC / PQC off-ramp and lab bridges |
+| 03 | {_link("03_coding_and_pqc_offramp.ipynb")} | Extracted. Parts III–IV: coding / HQC / PQC off-ramp and lab bridges |
 
 ### What each notebook holds
 
@@ -164,9 +160,9 @@ still the text for Parts III–IV, and still holds copies of I–II.
   and bridges to the manifolds series. It does not implement a KEM.
 
 `build_00_series_guide.py`, `build_01_classical_information.py`,
-and `build_02_quantum_information.py` are the series generators in
-this folder so far. The generator for 03 arrives with that
-notebook. `build_notebook.py` still writes the mega notebook. This
+`build_02_quantum_information.py`, and
+`build_03_coding_and_pqc_offramp.py` are the series generators in
+this folder. `build_notebook.py` still writes the mega notebook. This
 guide has no demo and no code cell.
 """))
 
@@ -186,9 +182,8 @@ for NIST / OQS engineering. Geometry of the underlying sets of
 states and parameters stays in the manifolds series, starting at
 [`00_series_guide.ipynb`](../manifolds_lie_groups_quantum/00_series_guide.ipynb).
 
-Until notebook 03 exists, walk Parts III–IV inside
-`quantum_information_and_information_theory.ipynb`. Classical and
-quantum labs are notebooks 01 and 02.
+Classical and quantum labs are notebooks 01 and 02. Coding and PQC
+are notebook 03. The mega notebook still holds copies of Parts I–IV.
 """))
 
     return cells
