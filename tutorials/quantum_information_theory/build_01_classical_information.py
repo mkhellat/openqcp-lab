@@ -14,9 +14,8 @@ this file. It holds Part I of
 entropy, mutual information, Kullback–Leibler divergence, the
 binary symmetric channel, and the Hamming $[7,4]$ toy. The wording
 of those cells is that notebook's text, including the shared setup
-cell Part I uses. Quantum information and the PQC off-ramp remain
-in the mega notebook until later extracts. This builder does not
-edit the mega notebook.
+cell Part I uses. Quantum information is notebook 02. Coding and
+the PQC off-ramp are notebook 03.
 
 The series navigation line sits in the first cell and the last cell.
 """

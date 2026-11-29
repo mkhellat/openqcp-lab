@@ -15,8 +15,7 @@ cryptography cares about distinguishability, the code-based idea,
 HQC as a destination, the Open Quantum Safe off-ramp, and bridges
 to the manifolds series and the wider lab. The wording of those
 cells is that notebook's text. Classical information is notebook
-01. Quantum information is notebook 02. This builder does not
-edit the mega notebook.
+01. Quantum information is notebook 02.
 
 The series navigation line sits in the first cell and the last cell.
 """

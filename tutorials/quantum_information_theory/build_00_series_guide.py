@@ -9,11 +9,10 @@ Run from the repository root or from this directory:
     python tutorials/quantum_information_theory/build_00_series_guide.py
 
 The generated notebook is ``00_series_guide.ipynb`` beside this file.
-It is the Contents hub only. Notebooks 01–03 are extracted.
-The mega notebook remains in the tree as a transitional copy of
-Parts I–IV until a later PR retires it.
-This builder does not add a code cell and does not print a
-reading-path card.
+It is the Contents hub. Notebooks 01–03 are the series. The older
+filename ``quantum_information_and_information_theory.ipynb``
+redirects here. This builder does not add a code cell and does not
+print a reading-path card.
 """
 
 from __future__ import annotations
@@ -64,11 +63,9 @@ coded checks, and ends with a map toward code-based post-quantum
 cryptography (HQC named as a destination). It does not replace a
 dedicated PQC / Open Quantum Safe notebook.
 
-Notebooks 01–03 are extracted. This series is the map of that
-split. The single file
+Notebooks 01–03 are the series. The old single file
 [`quantum_information_and_information_theory.ipynb`](quantum_information_and_information_theory.ipynb)
-is still present and still holds copies of Parts I–IV. It is
-not a redirect and is not retired in this step.
+only redirects here.
 
 This notebook is only the map: prerequisites, learning objectives,
 Contents, and reading paths. It does not compute an entropy, and it
@@ -85,23 +82,19 @@ navigation line notebooks 01–03 use.
 """))
 
     cells.append(md(r"""
-## Current mega notebook (transitional)
+## Older filename
 
-This file is still present. It is not a redirect. Notebooks 01–03
-are extracts of Parts I–IV; the mega still holds copies of those
-parts.
+This filename is a redirect. It is not the lab. Start at this
+page, then open the series notebook that holds the text.
 
 - [`quantum_information_and_information_theory.ipynb`](quantum_information_and_information_theory.ipynb)
-  holds Part I (Shannon entropy, mutual information, KL, the binary
-  symmetric channel, Hamming $[7,4]$ toy), Part II (von Neumann
-  entropy, quantum relative entropy, fidelity and trace distance,
-  Kraus CPTP, Holevo sketch), Part III (why cryptography cares,
-  code-based idea, HQC as a destination, OQS off-ramp), and Part IV
-  (bridges to the manifolds series and the wider lab).
-  `build_notebook.py` is still the generator for that file.
+  redirects here. Classical information is notebook 01. Quantum
+  information is notebook 02. Coding and the PQC off-ramp are
+  notebook 03.
 
 `README.md` keeps the software list, the depth map, and the same
-primary references.
+primary references. `build_notebook.py` is deprecated: it only
+writes that redirect.
 """))
 
     cells.append(md(r"""
@@ -116,28 +109,26 @@ primary references.
 ## Learning objectives
 
 1. Compute Shannon entropy, mutual information, and KL divergence on
-   finite alphabets and interpret them in bits (notebook 01; also
-   Part I of the mega notebook).
+   finite alphabets and interpret them in bits (notebook 01).
 2. Describe a classical channel as a stochastic matrix; evaluate the
    binary symmetric channel (BSC) capacity formula numerically
-   (notebook 01; also §I.4–I.5).
+   (notebook 01).
 3. Compute von Neumann entropy and quantum relative entropy on small
-   systems; relate purity to mixedness (notebook 02; also Part II
-   §§II.1–II.3).
+   systems; relate purity to mixedness (notebook 02).
 4. Compute fidelity and trace distance; interpret them as
-   distinguishability measures (notebook 02; also §II.4).
+   distinguishability measures (notebook 02).
 5. Represent a qubit channel by Kraus operators and check the CPTP
-   completeness relation numerically (notebook 02; also §§II.5–II.6).
+   completeness relation numerically (notebook 02).
 6. Explain why coding / decoding hardness feeds code-based PQC, and
    where the dedicated cryptology notebook continues (HQC named)
-   (notebook 03; also Parts III–IV of the mega notebook).
+   (notebook 03).
 """))
 
     cells.append(md(f"""
 ## Contents
 
-Notebooks 01–03 are in this folder. The mega notebook above still
-holds copies of Parts I–IV.
+Notebooks 01–03 are the series. The older filename above redirects
+here.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
@@ -148,13 +139,13 @@ holds copies of Parts I–IV.
 
 ### What each notebook holds
 
-- {_link("01_classical_information.ipynb")} — mega Part I: Shannon
+- {_link("01_classical_information.ipynb")} — Part I: Shannon
   entropy, mutual information, Kullback–Leibler divergence, the
   binary symmetric channel, and the Hamming $[7,4]$ coding bridge.
-- {_link("02_quantum_information.ipynb")} — mega Part II: density
+- {_link("02_quantum_information.ipynb")} — Part II: density
   operators, von Neumann entropy, quantum relative entropy, fidelity
   and trace distance, Kraus CPTP channels, and the Holevo sketch.
-- {_link("03_coding_and_pqc_offramp.ipynb")} — mega Parts III–IV:
+- {_link("03_coding_and_pqc_offramp.ipynb")} — Parts III–IV:
   why cryptography cares about distinguishability, the code-based
   idea, HQC named as a destination, the Open Quantum Safe off-ramp,
   and bridges to the manifolds series. It does not implement a KEM.
@@ -162,8 +153,9 @@ holds copies of Parts I–IV.
 `build_00_series_guide.py`, `build_01_classical_information.py`,
 `build_02_quantum_information.py`, and
 `build_03_coding_and_pqc_offramp.py` are the series generators in
-this folder. `build_notebook.py` still writes the mega notebook. This
-guide has no demo and no code cell.
+this folder. `build_notebook.py` is deprecated and only writes the
+redirect at the old filename. This guide has no demo and no code
+cell.
 """))
 
     cells.append(md(f"""
@@ -183,7 +175,7 @@ states and parameters stays in the manifolds series, starting at
 [`00_series_guide.ipynb`](../manifolds_lie_groups_quantum/00_series_guide.ipynb).
 
 Classical and quantum labs are notebooks 01 and 02. Coding and PQC
-are notebook 03. The mega notebook still holds copies of Parts I–IV.
+are notebook 03. The older filename redirects to this page.
 """))
 
     return cells

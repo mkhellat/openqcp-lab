@@ -15,8 +15,7 @@ operators, von Neumann entropy, quantum relative entropy, fidelity
 and trace distance, Kraus CPTP channels, and the Holevo sketch.
 The wording of those cells is that notebook's text, including the
 shared setup cell Part II uses. Classical information is notebook
-01. Coding and the PQC off-ramp remain in the mega notebook until
-later extracts. This builder does not edit the mega notebook.
+01. Coding and the PQC off-ramp are notebook 03.
 
 The series navigation line sits in the first cell and the last cell.
 """
