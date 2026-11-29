@@ -11,10 +11,9 @@ geometry and the Fisher metric; it does **not** redo Lie theory.
 
 Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
-Notebooks 01 and 02 are extracted. Notebook 03 is not in this folder
-yet. Until that extract lands,
-`quantum_information_and_information_theory.ipynb` is still the
-lab for Parts III–IV, and still holds copies of Parts I–II.
+Notebooks 01–03 are extracted.
+`quantum_information_and_information_theory.ipynb` is still present
+and still holds copies of Parts I–IV. It is not a redirect.
 
 
 ## Rebuild
@@ -23,29 +22,27 @@ The Python generators are the source of truth; each series `.ipynb`
 is rebuilt from its generator. `_nbutil.py` holds the roster and the
 prev/Contents/next line notebooks 01–03 use (the hub itself has
 no navigation bar). `build_notebook.py` still writes the current mega
-notebook until a later PR extracts 03.
+notebook until a later PR retires it.
 
 - `build_00_series_guide.py`
 - `build_01_classical_information.py`
 - `build_02_quantum_information.py`
-- `build_03_coding_and_pqc_offramp.py` (forthcoming)
+- `build_03_coding_and_pqc_offramp.py`
 - `_nbutil.py`
-- `build_notebook.py` (current mega until later PRs)
+- `build_notebook.py` (current mega until a later PR)
 
 
 # Series
 
-Notebooks 01 and 02 are extracted. Notebook 03 is not in this folder
-yet. The hub already links its filename. Until that extract lands,
-the mega notebook below is still the lab for Parts III–IV. It is
-transitional: still present, not a redirect, and not a stub.
+Notebooks 01–03 are extracted. The mega notebook below is still
+present: not a redirect, not a stub, and still a copy of Parts I–IV.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
 | 00 | `00_series_guide.ipynb` | Contents, prerequisites, reading paths |
 | 01 | `01_classical_information.ipynb` | Extracted. Part I: Shannon, mutual information, KL, BSC, Hamming |
 | 02 | `02_quantum_information.ipynb` | Extracted. Part II: von Neumann, relative entropy, fidelity / trace distance, Kraus, Holevo |
-| 03 | `03_coding_and_pqc_offramp.ipynb` | Planned. Parts III–IV: coding / HQC / PQC off-ramp and lab bridges |
+| 03 | `03_coding_and_pqc_offramp.ipynb` | Extracted. Parts III–IV: coding / HQC / PQC off-ramp and lab bridges |
 
 Reading paths, as linked trails in the hub:
 
@@ -53,7 +50,7 @@ Reading paths, as linked trails in the hub:
 2. **Quantum.** 00 → 02
 3. **Coding and PQC.** 00 → 03
 
-Current mega notebook (until the extracts replace it):
+Current mega notebook (until a later PR retires it):
 
 - `quantum_information_and_information_theory.ipynb`
 

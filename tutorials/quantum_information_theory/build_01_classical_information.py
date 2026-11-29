@@ -42,9 +42,8 @@ This notebook is Part I of
 Shannon entropy, mutual information, Kullback–Leibler divergence,
 the binary symmetric channel, and the Hamming $[7,4]$ coding
 bridge. The wording of those cells is that notebook's text.
-Quantum information is notebook 02 (still Part II of the mega
-file). Coding and the PQC off-ramp are notebook 03 (still Parts
-III–IV of the mega file). The map is
+Quantum information is notebook 02. Coding and the PQC off-ramp
+are notebook 03. The map is
 [`00_series_guide.ipynb`](00_series_guide.ipynb).
 
 `build_01_classical_information.py` is the source of truth;
