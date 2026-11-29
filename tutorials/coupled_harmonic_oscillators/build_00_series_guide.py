@@ -9,10 +9,9 @@ Run from the repository root or from this directory:
     python tutorials/coupled_harmonic_oscillators/build_00_series_guide.py
 
 The generated notebook is ``00_series_guide.ipynb`` beside this file.
-It is the Contents hub only. Notebooks 01–06 are not extracted here.
-The two legacy notebooks remain the working labs until those files
-land. This builder does not add a code cell and does not print a
-reading-path card.
+It is the Contents hub. Notebooks 01–06 are the series. The two older
+filenames redirect here. This builder does not add a code cell and
+does not print a reading-path card.
 """
 
 from __future__ import annotations
@@ -53,24 +52,23 @@ normalized state. Evolving that state with a Hamiltonian is the
 quantum algorithm in Babbush, Berry, Kothari, Somma, and Wiebe,
 *Exponential Quantum Speedup in Simulating Coupled Classical
 Oscillators*, Phys. Rev. X **13**, 041041 (2023)
-([arXiv:2303.13012](https://arxiv.org/abs/2303.13012)). The $N=2$
-notebook in this folder develops the encoding, the Pauli
-decomposition, and the Suzuki–Trotter product, then runs the circuit
-in the Classiq SDK. The arbitrary-$N$ notebook repeats the pipeline
-with [`paulikit`](https://pypi.org/project/paulikit/) and the
-repository's `trotterkit`, and does not call Classiq.
+([arXiv:2303.13012](https://arxiv.org/abs/2303.13012)). Notebooks
+01–04 are that $N=2$ development: the encoding, the Pauli
+decomposition, and the Suzuki–Trotter product, then the circuit in
+the Classiq SDK, then the Hadamard test. Notebook 05 repeats the
+pipeline with [`paulikit`](https://pypi.org/project/paulikit/) and
+the repository's `trotterkit`, and does not call Classiq. Notebook
+06 points at the manifolds series and at the product-formula
+sections already in this series.
 
-Those two files are still the labs. This series is the map they are
-being split into. Notebooks 01–06 are not in the tree yet. The
-Contents links below are the filenames those extracts will use.
-Until the files exist, open the legacy notebooks named in the next
-section.
+The two older filenames in this folder are redirects to this page.
+They are not the labs. The labs are notebooks 01–06, linked below.
 
 The exponential speedup proved in that paper is for one global
 observable (their example: one oscillator's kinetic energy at a
 given time), counted in oracle queries. It is not a claim that
 rebuilding every signed trajectory $y_i(t)$ is exponentially cheaper
-than a classical simulation of the same system. The $N=2$ notebook's
+than a classical simulation of the same system. Notebook 04's
 Hadamard-test loop does the latter: one circuit per basis state per
 time point. `README.md` in this folder states the same distinction.
 
@@ -79,30 +77,27 @@ Contents, and reading paths. It does not build a Hamiltonian, and it
 does not call Classiq, paulikit, or trotterkit. It has no prev/next
 bar. `build_00_series_guide.py` is the source of truth; rebuild this
 file by running that generator. `_nbutil.py` holds the roster and the
-navigation line notebooks 01–06 will use.
+navigation line notebooks 01–06 use.
 """))
 
     cells.append(md(r"""
-## Legacy notebooks (transitional)
+## Older filenames
 
-These files are still present and are still the labs. They are not
-redirects.
+These filenames are redirects. They are not the labs. Start at this
+page, then open the series notebook that holds the text.
 
 - [`N_coupled_harmonic_oscillators_1_D_N_2.ipynb`](N_coupled_harmonic_oscillators_1_D_N_2.ipynb)
-  holds the theory (sections 1–5), the Classiq pipeline (section 6
-  through 6.6), the Hadamard test and the signed and magnitude-only
-  figures (sections 6.7–7), and the summary. Classiq execution in
-  that notebook uses Classiq's simulator only.
+  redirects here. The $N=2$ text is notebooks 01–04. Classiq
+  execution, on Classiq's simulator only, is notebooks 03 and 04.
 - [`N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb`](N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb)
-  is the companion for any integer $N\ge 2$ (default $N=30$ in the
-  parameter cell). It builds and Pauli-decomposes the Hamiltonian
-  with paulikit, takes the Trotter-repetition count from a
-  coefficient-only upper bound, evolves the state with trotterkit,
-  and recovers signs with a Hadamard test that does not use Classiq.
+  redirects here. The arbitrary-$N$ lab is notebook 05 (default
+  $N=30$ in the parameter cell): paulikit, a coefficient-only
+  Trotter bound, trotterkit evolution, and a Hadamard test that
+  does not use Classiq.
 
 `README.md` keeps the background, the software list (including
 LaTeX and `cm-super` for the plot labels), and how to reproduce the
-$N=2$ figures from the legacy notebook's own section numbers.
+$N=2$ figures from notebook 04.
 """))
 
     cells.append(md(r"""
@@ -115,48 +110,47 @@ Before the work notebooks, you should be familiar with:
   first course.
 - Classical mechanics: coupled harmonic oscillators and normal modes.
 - Linear algebra: eigenvalues, eigenvectors, and matrix operations.
-- The Suzuki–Trotter product for time evolution. Notebook 02 is
-  where this series will state it (today: section 5 of the $N=2$
-  notebook). The repetition count from a published error bound is
-  part of the Classiq pipeline (today: section 6.6.1 of that
-  notebook), not part of the product-formula section.
-- Python. The $N=2$ notebook also uses NumPy, SciPy, SymPy, and
-  Matplotlib. The arbitrary-$N$ notebook uses NumPy and SciPy sparse
-  matrices, and it assumes the Pauli-group facts used in its checks
-  ($P^2=I$, and that a Pauli string is unitary).
+- The Suzuki–Trotter product for time evolution. Notebook 02 states
+  it (section 5). The repetition count from a published error bound
+  is part of the Classiq pipeline (notebook 03, section 6.6.1), not
+  part of the product-formula section.
+- Python. Notebooks 01–04 also use NumPy, SciPy, SymPy, and
+  Matplotlib. Notebook 05 uses NumPy and SciPy sparse matrices, and
+  it assumes the Pauli-group facts used in its checks ($P^2=I$, and
+  that a Pauli string is unitary).
 
 Two extra dependencies are not needed for every notebook:
 
 - **Classiq** (SDK, and a Classiq account for synthesize/execute) is
-  required for notebooks 03 and 04, and for the legacy $N=2$
-  notebook. It is not required for notebook 05.
-- **paulikit** and **trotterkit** are required for notebook 05 and
-  for the legacy arbitrary-$N$ notebook. `trotterkit` is built into
-  the environment by `./bootstrap` or `make install` (or `make
-  tools`). They are not required for the $N=2$ Classiq path.
+  required for notebooks 03 and 04. It is not required for notebook
+  05.
+- **paulikit** and **trotterkit** are required for notebook 05.
+  `trotterkit` is built into the environment by `./bootstrap` or
+  `make install` (or `make tools`). They are not required for the
+  $N=2$ Classiq path.
 
 ## Learning objectives
 
 1. Encode the classical coupled-oscillator variables in a normalized
    state and name the Hamiltonian that evolves that state (notebook
-   01; today, sections 1–3 of the $N=2$ notebook).
+   01, sections 1–3).
 2. Decompose that Hamiltonian into Pauli terms and state the
    Suzuki–Trotter product used for the evolution, including the short
    exponential-map reminder that points at the manifolds series
-   (notebook 02; today, sections 4–5 of the $N=2$ notebook).
+   (notebook 02, sections 4–5).
 3. Run the $N=2$ pipeline in the Classiq SDK through the Hamiltonian
    matrix, the Pauli terms, the repetition bound, and time evolution
-   on Classiq's simulator (notebook 03; today, section 6 through 6.6).
+   on Classiq's simulator (notebook 03, section 6 through 6.6).
 4. Recover the signed trajectory with the Hadamard test, and compare
    it with a magnitude-only readout and with the analytical solution
-   (notebook 04; today, sections 6.7–7). Measurement alone yields
+   (notebook 04, sections 6.7–7). Measurement alone yields
    magnitudes.
 5. Repeat the pipeline for general $N$ with paulikit and trotterkit:
    a checked Pauli decomposition, a coefficient-only Trotter bound,
    statevector evolution, decoded trajectories, and a Hadamard test
-   that does not call Classiq (notebook 05; today, the arbitrary-$N$
-   notebook). That notebook assumes the language of sections 1–5 of
-   the $N=2$ file. The Classiq path stays in notebooks 03 and 04.
+   that does not call Classiq (notebook 05). That notebook assumes
+   the language of notebooks 01 and 02. The Classiq path stays in
+   notebooks 03 and 04.
 6. Place the product-formula language next to the manifolds series
    without treating that geometry module as a substitute for this
    simulation (notebook 06).
@@ -165,9 +159,8 @@ Two extra dependencies are not needed for every notebook:
     cells.append(md(f"""
 ## Contents
 
-Notebooks 01–06 are not in this folder yet. Each link is the filename
-in the series roster. Opening one before its extract lands will fail.
-The legacy notebooks above are the text those links will be cut from.
+Notebooks 01–06 are the series. The older filenames above redirect
+here.
 
 ### Theory
 
@@ -185,7 +178,7 @@ The legacy notebooks above are the text those links will be cut from.
 
 {_link("06_bridge_manifolds_and_product_formulas.ipynb")}
 
-### What each notebook will hold
+### What each notebook holds
 
 - {_link("01_algorithm_and_encoding.ipynb")} — $N=2$ sections 1–3:
   the classical system, the quantum algorithm, and the amplitude
@@ -208,16 +201,18 @@ The legacy notebooks above are the text those links will be cut from.
   Pauli decomposition, the coefficient-only Trotter bound,
   trotterkit evolution, readout, and a Hadamard test without
   Classiq. The parameter cell and the cost preview stay part of
-  that lab. It will be written so a reader of notebooks 01–04 can
-  enter it; it is not a byte-for-byte move of the legacy file.
+  that lab. A reader of notebooks 01–04 can enter it. It is not a
+  byte-for-byte copy of the old arbitrary-$N$ file.
 - {_link("06_bridge_manifolds_and_product_formulas.ipynb")} — a
   short bridge to product formulas and to
   [`07_bridge_product_formulas.ipynb`](../manifolds_lie_groups_quantum/07_bridge_product_formulas.ipynb)
   in the manifolds series. It does not replace notebooks 01–05.
 
-`build_00_series_guide.py` is the only generator in this folder so
-far. Generators for 01–06 arrive with those notebooks. This guide
-has no demo and no code cell.
+Generators `build_00_series_guide.py` through
+`build_06_bridge_manifolds_and_product_formulas.py` are the source
+of truth; rebuild a notebook by running its generator.
+`build_legacy_redirects.py` writes only the two redirects. This
+guide has no demo and no code cell.
 """))
 
     cells.append(md(f"""
@@ -232,19 +227,17 @@ has no demo and no code cell.
 Theory is the encoding and the Pauli / Trotter language (01–02).
 The $N=2$ labs assume that language and then stay on the Classiq
 simulator path (03–04). Scale-up is notebook 05: paulikit and
-trotterkit, after sections 1–5, with 03–04 as the place the Classiq
-and trotterkit choices diverge. The bridge (06) points at the
-manifolds series, starting at
+trotterkit, after notebooks 01 and 02, with 03–04 as the place the
+Classiq and trotterkit choices diverge. The bridge (06) points at
+the manifolds series, starting at
 [`00_series_guide.ipynb`](../manifolds_lie_groups_quantum/00_series_guide.ipynb)
 and at its product-formula notebook
 [`07_bridge_product_formulas.ipynb`](../manifolds_lie_groups_quantum/07_bridge_product_formulas.ipynb).
-Section 5.1 of the legacy $N=2$ notebook already sends the geometry
-there and keeps only what this pipeline uses.
+Section 5.1 of notebook 02 sends the geometry there and keeps only
+what this pipeline uses.
 
-Until notebooks 01–06 exist, walk the same arcs inside the two
-legacy files: sections 1–5, then section 6, of
-`N_coupled_harmonic_oscillators_1_D_N_2.ipynb`, and the arbitrary-$N$
-companion when the Classiq path is not the point.
+The older filenames redirect to this page. They do not hold a
+second copy of the labs.
 """))
 
     return cells

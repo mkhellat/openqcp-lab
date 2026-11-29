@@ -31,13 +31,12 @@ navigation bar.
 
 # Series
 
-Notebooks 01, 02, 03, 04, 05, and 06 are extracted. Notebook
-06 points at the manifolds series and at the product-formula
-sections already written in this series; it does not restate
-them. The two long notebooks below are still the original
-files: present, not redirects, and not stubs. Notebook 05 is
-the series copy of the arbitrary-$N$ lab. That legacy file is
-unchanged.
+Notebooks 01 through 06 are the series. Notebook 06 points at
+the manifolds series and at the product-formula sections already
+written in this series; it does not restate them. The two older
+filenames below are redirects to `00_series_guide.ipynb`. They
+are not the labs. `build_legacy_redirects.py` writes only those
+redirects.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
@@ -63,7 +62,7 @@ decomposition, and trotterkit for the statevector evolution and the
 Hadamard test. Notebook 05 assumes the language of $N=2$ sections
 1–5; the Classiq path stays in 03 and 04.
 
-Legacy files, until the extracts replace them:
+Older filenames (redirects to `00_series_guide.ipynb`):
 
 - `N_coupled_harmonic_oscillators_1_D_N_2.ipynb`
 - `N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb`
@@ -134,11 +133,11 @@ $N=4$ in practice.
 
 ## Scaling to arbitrary $N$ (default $N=30$)
 
-`05_arbitrary_n_paulikit_trotterkit.ipynb` is the series extract
-(rebuilt by `build_05_arbitrary_n_paulikit_trotterkit.py`).
-`N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb` remains the
-legacy companion to the $N=2$ notebook, unchanged, and takes the
-same pipeline to any number of oscillators $N\ge2$. $N$ is set in
+`05_arbitrary_n_paulikit_trotterkit.ipynb` is the arbitrary-$N$
+lab (rebuilt by `build_05_arbitrary_n_paulikit_trotterkit.py`).
+`N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb` redirects
+to the series guide. Notebook 05 takes the same pipeline to any
+number of oscillators $N\ge2$. $N$ is set in
 one parameter cell near the top
 (`N = 30` by default, which is what CI runs; the cell is tagged
 `parameters`, so papermill can set it too), and every other cell
@@ -189,9 +188,9 @@ The following Python packages are required to run these notebooks:
 - `scipy`
 - `sympy`
 - `matplotlib`
-- `classiq` ($N=2$ notebook)
-- `paulikit` (arbitrary-$N$ notebook)
-- `trotterkit` (arbitrary-$N$ notebook), built from `tools/trotterkit`
+- `classiq` (notebooks 03 and 04)
+- `paulikit` (notebook 05)
+- `trotterkit` (notebook 05), built from `tools/trotterkit`
 
 **Note:** The `math` and `enum` modules are part of Python's standard
 library and do not require installation. The other packages except
@@ -232,10 +231,11 @@ of only positive cusps at each zero-crossing.
 
 ## Reproducing Results
 
-To reproduce these figures, run the notebook
-`N_coupled_harmonic_oscillators_1_D_N_2.ipynb` end to end (Section
-numbers below refer to the notebook's own numbered headings, not fixed
-cell indices, which shift as the notebook is edited):
+To reproduce these figures, run
+`04_hadamard_test_and_signed_trajectory.ipynb`. Section numbers
+below are that notebook's headings. The older filename
+`N_coupled_harmonic_oscillators_1_D_N_2.ipynb` redirects to the
+series guide:
 
 - **Section 7.2** ("Signed simulation results"): generates the signed
   trajectory plot via the Hadamard-test driver loop (checkpointed to

@@ -136,7 +136,11 @@ All tutorial notebooks live under [`tutorials/`](tutorials).
 
 - [( 05 ) - Quantum Simulation - coupled harmonic oscillators](tutorials/coupled_harmonic_oscillators)  
   Simulate the dynamics of coupled classical harmonic oscillators using
-  quantum Hamiltonian simulation with exponential speedup.
+  quantum Hamiltonian simulation with exponential speedup. Start at
+  `00_series_guide.ipynb`. The older filenames
+  `N_coupled_harmonic_oscillators_1_D_N_2.ipynb` and
+  `N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb` redirect
+  there.
 
 - [Foundations - Smooth manifolds, Lie groups, and the exponential map](tutorials/manifolds_lie_groups_quantum)  
   Series `00_series_guide.ipynb` through `07_bridge_product_formulas.ipynb`:
