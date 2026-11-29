@@ -8,21 +8,24 @@ Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
 `build_00_series_guide.py` is the source of truth for the hub;
 rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line notebooks 01–06 will use. The hub
-itself has no navigation bar.
+and the prev/Contents/next line. Notebook 01 uses that line.
+`build_01_algorithm_and_encoding.py` is the source of truth for
+`01_algorithm_and_encoding.ipynb`; rebuild it by running that
+generator. The hub itself has no navigation bar.
 
 
 # Series
 
-Notebooks 01–06 are not in this folder yet. The hub already links
-their filenames. Until those extracts land, the two long notebooks
-below are the labs. They are transitional: still present, not
+Notebook 01 is extracted. Notebooks 02–06 are not in this folder
+yet. The hub already links their filenames. Until those extracts
+land, the two long notebooks below remain the labs for the arcs
+that have not moved. They are transitional: still present, not
 redirects, and not stubs.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
 | 00 | `00_series_guide.ipynb` | Contents, prerequisites, reading paths |
-| 01 | `01_algorithm_and_encoding.ipynb` | $N=2$ sections 1–3: algorithm and amplitude encoding |
+| 01 | `01_algorithm_and_encoding.ipynb` | Extracted. $N=2$ sections 1–3: algorithm and amplitude encoding |
 | 02 | `02_pauli_decomposition_and_trotter.ipynb` | $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
 | 03 | `03_n2_classiq_pipeline.ipynb` | $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
 | 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | $N=2$ sections 6.7–7: Hadamard test and signed trajectory (Classiq) |
