@@ -8,7 +8,7 @@ Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
 `build_00_series_guide.py` is the source of truth for the hub;
 rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line. Notebooks 01, 02, 03, and 04
+and the prev/Contents/next line. Notebooks 01, 02, 03, 04, and 05
 use that line.
 `build_01_algorithm_and_encoding.py` is the source of truth for
 `01_algorithm_and_encoding.ipynb`; rebuild it by running that
@@ -19,16 +19,20 @@ by running that generator.
 `03_n2_classiq_pipeline.ipynb`; rebuild it by running that
 generator. `build_04_hadamard_test_and_signed_trajectory.py` is the source of
 truth for `04_hadamard_test_and_signed_trajectory.ipynb`; rebuild
+it by running that generator.
+`build_05_arbitrary_n_paulikit_trotterkit.py` is the source of
+truth for `05_arbitrary_n_paulikit_trotterkit.ipynb`; rebuild
 it by running that generator. The hub itself has no navigation bar.
 
 
 # Series
 
-Notebooks 01, 02, 03, and 04 are extracted. Notebooks 05 and 06
-are not in this folder yet. The hub already links their
-filenames. Until those extracts land, the two long notebooks
-below remain the labs for the arcs that have not moved. They
-are transitional: still present, not redirects, and not stubs.
+Notebooks 01, 02, 03, 04, and 05 are extracted. Notebook 06
+is not in this folder yet. The hub already links its
+filename. The two long notebooks below are still the original
+files: present, not redirects, and not stubs. Notebook 05 is
+the series copy of the arbitrary-$N$ lab. That legacy file is
+unchanged.
 
 | ID | Notebook | Arc |
 |----|----------|-----|
@@ -37,7 +41,7 @@ are transitional: still present, not redirects, and not stubs.
 | 02 | `02_pauli_decomposition_and_trotter.ipynb` | Extracted. $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
 | 03 | `03_n2_classiq_pipeline.ipynb` | Extracted. $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
 | 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | Extracted. $N=2$ sections 6.7–7 and the section 8 summary: Hadamard test and signed trajectory (Classiq) |
-| 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Arbitrary $N$ with paulikit and trotterkit (no Classiq) |
+| 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Extracted. Arbitrary $N$ with paulikit and trotterkit (no Classiq): checked Pauli decomposition, coefficient-only Trotter bound, evolution, readout, Hadamard test |
 | 06 | `06_bridge_manifolds_and_product_formulas.ipynb` | Bridge to the manifolds series and product formulas |
 
 Reading paths, as linked trails in the hub:
@@ -125,9 +129,12 @@ $N=4$ in practice.
 
 ## Scaling to arbitrary $N$ (default $N=30$)
 
-`N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb` is a companion
-to the $N=2$ notebook that takes the same pipeline to any number of
-oscillators $N\ge2$. $N$ is set in one parameter cell near the top
+`05_arbitrary_n_paulikit_trotterkit.ipynb` is the series extract
+(rebuilt by `build_05_arbitrary_n_paulikit_trotterkit.py`).
+`N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb` remains the
+legacy companion to the $N=2$ notebook, unchanged, and takes the
+same pipeline to any number of oscillators $N\ge2$. $N$ is set in
+one parameter cell near the top
 (`N = 30` by default, which is what CI runs; the cell is tagged
 `parameters`, so papermill can set it too), and every other cell
 derives from it. The pipeline:
