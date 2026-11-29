@@ -6,27 +6,24 @@ simulation over time.
 
 Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
 prerequisites, learning objectives, and clickable reading paths.
-`build_00_series_guide.py` is the source of truth for the hub;
-rebuild it by running the generator. `_nbutil.py` holds the roster
-and the prev/Contents/next line. Notebooks 01, 02, 03, 04, 05,
-and 06 use that line.
-`build_01_algorithm_and_encoding.py` is the source of truth for
-`01_algorithm_and_encoding.ipynb`; rebuild it by running that
-generator. `build_02_pauli_decomposition_and_trotter.py` is the source of
-truth for `02_pauli_decomposition_and_trotter.ipynb`; rebuild it
-by running that generator.
-`build_03_n2_classiq_pipeline.py` is the source of truth for
-`03_n2_classiq_pipeline.ipynb`; rebuild it by running that
-generator. `build_04_hadamard_test_and_signed_trajectory.py` is the source of
-truth for `04_hadamard_test_and_signed_trajectory.ipynb`; rebuild
-it by running that generator.
-`build_05_arbitrary_n_paulikit_trotterkit.py` is the source of
-truth for `05_arbitrary_n_paulikit_trotterkit.ipynb`; rebuild
-it by running that generator.
-`build_06_bridge_manifolds_and_product_formulas.py` is the source
-of truth for `06_bridge_manifolds_and_product_formulas.ipynb`;
-rebuild it by running that generator. The hub itself has no
-navigation bar.
+
+## Rebuild
+
+The Python generators are the source of truth; each `.ipynb` is
+rebuilt from its generator. `_nbutil.py` holds the roster and the
+prev/Contents/next line used by notebooks 01–06 (the hub itself has
+no navigation bar). `build_legacy_redirects.py` writes only the two
+older-filename stubs.
+
+- `build_00_series_guide.py`
+- `build_01_algorithm_and_encoding.py`
+- `build_02_pauli_decomposition_and_trotter.py`
+- `build_03_n2_classiq_pipeline.py`
+- `build_04_hadamard_test_and_signed_trajectory.py`
+- `build_05_arbitrary_n_paulikit_trotterkit.py`
+- `build_06_bridge_manifolds_and_product_formulas.py`
+- `_nbutil.py`
+- `build_legacy_redirects.py`
 
 
 # Series
