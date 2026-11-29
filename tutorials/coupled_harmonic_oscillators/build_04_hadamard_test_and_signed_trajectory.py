@@ -16,7 +16,8 @@ plus the section 8 summary: the Hadamard test, the signed
 trajectory, the magnitude-only readout, the analytical
 comparison, and the summary. The wording of those cells is
 that notebook's text, including the code cells. The Classiq
-pipeline through subsection 6.6 is notebook 03. This builder
+pipeline through subsection 6.6 is notebook 03. This notebook
+continues that pipeline; it does not start over. This builder
 does not edit the legacy notebook.
 
 Heading cells keep ``jp-MarkdownHeadingCollapsed`` as stored on
@@ -42,15 +43,16 @@ from _nbutil import code, md, nav_md
 OUT = Path(__file__).with_name("04_hadamard_test_and_signed_trajectory.ipynb")
 
 INTRO = r"""
-This notebook is subsections 6.7 through 7 of
+This notebook continues the Classiq pipeline from subsection 6.6 of
+[`03_n2_classiq_pipeline.ipynb`](03_n2_classiq_pipeline.ipynb).
+It is not a fresh start. It holds subsections 6.7 through 7 of
 `N_coupled_harmonic_oscillators_1_D_N_2.ipynb`, plus the
 section 8 summary: the Hadamard test, the signed trajectory,
 the magnitude-only readout, and the analytical comparison.
 The wording of those cells is that notebook's text, including
-the code. They use names defined in section 6, which is
-[`03_n2_classiq_pipeline.ipynb`](03_n2_classiq_pipeline.ipynb),
-the same way those cells do in the legacy notebook. This
-notebook calls Classiq. The map is
+the code. They use names defined through subsection 6.6, the
+same way those cells do in the legacy notebook. This notebook
+calls Classiq. The map is
 [`00_series_guide.ipynb`](00_series_guide.ipynb).
 
 `build_04_hadamard_test_and_signed_trajectory.py` is the source

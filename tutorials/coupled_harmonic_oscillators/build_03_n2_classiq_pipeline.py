@@ -15,7 +15,9 @@ the Classiq SDK path, including the Trotter-repetition bound in
 6.6.1 and the evolution on Classiq's simulator. The wording of
 those cells is that notebook's text, including the code cells.
 The Hadamard test starts at subsection 6.7 and is notebook 04.
-This builder does not edit the legacy notebook.
+A closing markdown cell, placed before the bottom navigation
+line, says this notebook stops after 6.6 and that the pipeline
+continues there. This builder does not edit the legacy notebook.
 
 Heading cells keep ``jp-MarkdownHeadingCollapsed`` as stored on
 the $N=2$ notebook. The series navigation line sits in the
@@ -55,6 +57,18 @@ This notebook calls Classiq. The map is
 
 `build_03_n2_classiq_pipeline.py` is the source of truth;
 rebuild this file by running that generator.
+"""
+
+# Closing note, not an extracted cell. The sliced cells stop at
+# subsection 6.6; this cell says the Classiq pipeline continues
+# in notebook 04. It is inserted after those cells.
+HANDOFF = r"""
+This notebook stops after subsection 6.6: Classiq evolution of the
+$N=2$ Hamiltonian, and the repetition count from the
+commutator-scaling bound. The Classiq pipeline continues in
+[`04_hadamard_test_and_signed_trajectory.ipynb`](04_hadamard_test_and_signed_trajectory.ipynb)
+at subsection 6.7, the Hadamard test and the signed trajectory.
+That notebook uses the names defined through subsection 6.6.
 """
 
 # N=2 notebook cells 23–50, in order. Each item is
@@ -257,6 +271,7 @@ def build_cells() -> list[nbf.NotebookNode]:
     cells.append(md(INTRO))
     for kind, source, collapsed, extra in _SLICES:
         cells.append(_cell(kind, source, collapsed, extra))
+    cells.append(md(HANDOFF))
     cells.append(nav_md(OUT.name))
     return cells
 
