@@ -31,13 +31,14 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from _nbutil import code, md
+from _nbutil import code, md, nav_md
 
 OUT = Path(__file__).with_name("04_three_manifolds_recognition.ipynb")
 
 
 def build_cells() -> list[nbf.NotebookNode]:
     cells: list[nbf.NotebookNode] = []
+    cells.append(nav_md(OUT.name))
 
     cells.append(md(r"""
 # Three-manifolds and recognition
@@ -788,6 +789,7 @@ statements are undecidability of homeomorphism and of high-dimensional
 sphere recognition.
 """))
 
+    cells.append(nav_md(OUT.name))
     return cells
 
 
