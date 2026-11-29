@@ -1,8 +1,52 @@
-# Hamiltonian Simulation of $N=2$ Coupled Classical Oscillators
+# Hamiltonian Simulation of Coupled Classical Oscillators
 
 A quantum algorithm that delivers the dynamics of a 1-dimensional
 system of $N$ coupled classical oscillators through Hamiltonian
 simulation over time.
+
+Start at `00_series_guide.ipynb`. That notebook is the Contents hub:
+prerequisites, learning objectives, and clickable reading paths.
+`build_00_series_guide.py` is the source of truth for the hub;
+rebuild it by running the generator. `_nbutil.py` holds the roster
+and the prev/Contents/next line notebooks 01–06 will use. The hub
+itself has no navigation bar.
+
+
+# Series
+
+Notebooks 01–06 are not in this folder yet. The hub already links
+their filenames. Until those extracts land, the two long notebooks
+below are the labs. They are transitional: still present, not
+redirects, and not stubs.
+
+| ID | Notebook | Arc |
+|----|----------|-----|
+| 00 | `00_series_guide.ipynb` | Contents, prerequisites, reading paths |
+| 01 | `01_algorithm_and_encoding.ipynb` | $N=2$ sections 1–3: algorithm and amplitude encoding |
+| 02 | `02_pauli_decomposition_and_trotter.ipynb` | $N=2$ sections 4–5: Pauli terms and Suzuki–Trotter |
+| 03 | `03_n2_classiq_pipeline.ipynb` | $N=2$ section 6 through 6.6, including the repetition bound (Classiq) |
+| 04 | `04_hadamard_test_and_signed_trajectory.ipynb` | $N=2$ sections 6.7–7: Hadamard test and signed trajectory (Classiq) |
+| 05 | `05_arbitrary_n_paulikit_trotterkit.ipynb` | Arbitrary $N$ with paulikit and trotterkit (no Classiq) |
+| 06 | `06_bridge_manifolds_and_product_formulas.ipynb` | Bridge to the manifolds series and product formulas |
+
+Reading paths, as linked trails in the hub:
+
+1. **Theory.** 00 → 01 → 02
+2. **N=2 labs.** 00 → 03 → 04
+3. **Full $N=2$ trail.** 00 → 01 → 02 → 03 → 04
+4. **Scale-up.** 00 → 05
+5. **Bridge.** 00 → 06
+
+Notebooks 03 and 04 keep the Classiq SDK path (Classiq's simulator
+only). Notebook 05 keeps paulikit for the Hamiltonian and the Pauli
+decomposition, and trotterkit for the statevector evolution and the
+Hadamard test. Notebook 05 assumes the language of $N=2$ sections
+1–5; the Classiq path stays in 03 and 04.
+
+Legacy files, until the extracts replace them:
+
+- `N_coupled_harmonic_oscillators_1_D_N_2.ipynb`
+- `N_coupled_harmonic_oscillators_1_D_arbitrary_N.ipynb`
 
 
 # Background
@@ -26,14 +70,15 @@ $| \psi(t_0 + \Delta t) \rangle$.
 speedup applies specifically to computing a single *global* observable
 (their example: one oscillator's kinetic energy at a given time) via
 oracle query complexity - not to reconstructing the full trajectory
-$y_i(t)$ for every oscillator $i$. This notebook's Hadamard-test driver
-loop (used to recover the correctly signed trajectory, not just its
-magnitude) does the latter: one circuit per basis state per time point,
-linear in the number of oscillators, not exponentially cheaper than a
-classical simulation of the same system. The exponential advantage is
-real, but it belongs to a different task (a single collective readout)
-than full-state reconstruction, which is what this notebook actually
-demonstrates.
+$y_i(t)$ for every oscillator $i$. The $N=2$ notebook's Hadamard-test
+driver loop (used to recover the correctly signed trajectory, not just
+its magnitude) does the latter: one circuit per basis state per time
+point, linear in the number of oscillators, not exponentially cheaper
+than a classical simulation of the same system. The exponential
+advantage is real, but it belongs to a different task (a single
+collective readout) than full-state reconstruction, which is what that
+notebook demonstrates. The arbitrary-$N$ companion reconstructs
+trajectories as well; the same distinction applies there.
 
 
 # Implementation
@@ -49,13 +94,13 @@ Scaling_](https://arxiv.org/abs/1912.08854), Childs, Su, Tran, Wiebe,
 Zhu, Phys. Rev. X 11, 011020 (2021), applied both as a general-purpose
 2nd-order bound and, where the Hamiltonian's terms can be split into
 three internally-commuting groups, a tighter 4th-order-specific bound
-matching the order-4 formula this notebook actually uses.
+matching the order-4 formula the $N=2$ notebook actually uses.
 
 Measuring the evolved state's amplitude only recovers its *magnitude*
 $|\langle k|\psi(t)\rangle|$, losing sign and phase - so a magnitude-only
 readout can only ever plot $|y_i(t)|$, not the true signed trajectory.
-This notebook additionally implements a Hadamard-test circuit to recover
-the full complex amplitude and reconstruct the correctly signed
+The $N=2$ notebook additionally implements a Hadamard-test circuit to
+recover the full complex amplitude and reconstruct the correctly signed
 $y_i(t)$, verified against both an independent statevector calculation
 and a direct classical-ODE solution of the same physical system. The
 Hadamard test for estimating $\operatorname{Re}/\operatorname{Im}$ of
